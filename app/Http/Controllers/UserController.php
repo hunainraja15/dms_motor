@@ -97,7 +97,7 @@ class UserController extends Controller
         $user->save();
     
         return redirect()
-            ->route('user.index')
+            ->back()
             ->with('success', 'Utente aggiornato con successo!');
     }
     

@@ -11,7 +11,7 @@
 
     <div class="card-body">
         {{-- Accessories Table --}}
-        <table class="table table-bordered" id="dataTable">
+        <table class="table table-bordered dataTable" >
             <thead>
                 <tr>
                     <th>#</th>
@@ -60,7 +60,7 @@
                                 <div class="modal-content">
                                     <div class="modal-header">
                                         <h5 class="modal-title" id="editAccessoryModalLabel">Modifica Accessorio</h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-regular fa-circle-xmark"></i></button>
                                     </div>
                                     <div class="modal-body">
                                         <div class="mb-3">
@@ -113,7 +113,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="createAccessoryModalLabel">Aggiungi Accessorio</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-regular fa-circle-xmark"></i></button>
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">

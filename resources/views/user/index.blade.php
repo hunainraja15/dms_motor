@@ -31,7 +31,7 @@
 
             <!-- DataTable -->
             <div id="dataTable_wrapper" class="dt-container">
-                <table class="table dataTable" id="dataTable" style="width: 100%;">
+                <table class="table dataTable dataTable" style="width: 100%;">
                     <thead>
                         <tr>
                             <th>#</th>
@@ -80,7 +80,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="createUserModalLabel">Crea nuovo utente</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-regular fa-circle-xmark"></i></button>
             </div>
             <form id="createUserForm" action="{{ route('user.update',$user) }}" method="POST">
                 @csrf
@@ -159,7 +159,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="createUserModalLabel">Crea nuovo utente</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-regular fa-circle-xmark"></i></button>
             </div>
             <form id="createUserForm" action="{{ route('user.store') }}" method="POST">
                 @csrf

@@ -9,7 +9,7 @@
         </div>
         <div class="card-body">
 
-            <table class="table " id="dataTable">
+            <table class="table dataTable" >
                 <thead>
                     <tr>
                         <th>#</th>
@@ -48,7 +48,7 @@
                                 <div class="modal-content">
                                     <div class="modal-header">
                                         <h5 class="modal-title" id="editTransmissionModalLabel{{ $transmission->id }}">Modifica trasmissione</h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-regular fa-circle-xmark"></i></button>
                                     </div>
                                     <div class="modal-body">
                                         <div class="mb-3">
@@ -85,7 +85,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="createTransmissionModalLabel">Aggiungi trasmissione</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-regular fa-circle-xmark"></i></button>
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">

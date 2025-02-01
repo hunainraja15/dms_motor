@@ -11,7 +11,7 @@
         </div>
     </div>
     <div class="card-body">
-        <table class="table" id="dataTable">
+        <table class="table dataTable">
             <thead>
                 <tr>
                     <th>#</th>
@@ -57,9 +57,18 @@
                             <div class="modal-content">
                                 <div class="modal-header">
                                     <h5 class="modal-title" id="editCarModalLabel{{$car->id}}">Modifica Auto</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-regular fa-circle-xmark"></i></button>
                                 </div>
                                 <div class="modal-body">
+                                    <div class="mb-3">
+                                        <label for="production_id" class="form-label">productions</label>
+                                        <select class="form-select" name="production_id" required>
+                                            <option value="" disabled>Seleziona Modello</option>
+                                            @foreach ($productions as $production)
+                                                <option value="{{ $production->id }}" {{ $car->production_id == $production->id ? 'selected' : '' }}>{{ $production->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                     <div class="mb-3">
                                         <label for="model_id" class="form-label">Modello</label>
                                         <select class="form-select" name="model_id" required>
@@ -129,9 +138,18 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="createCarModalLabel">Aggiungi Auto</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-regular fa-circle-xmark"></i></button>
                 </div>
                 <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="production_id" class="form-label">productions</label>
+                        <select class="form-select" name="production_id" required>
+                            <option value="" disabled>Seleziona Modello</option>
+                            @foreach ($productions as $production)
+                                <option value="{{ $production->id }}">{{ $production->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
                     <div class="mb-3">
                         <label for="model_id" class="form-label">Modello</label>
                         <select class="form-select" name="model_id" required>

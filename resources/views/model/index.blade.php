@@ -13,7 +13,7 @@
             </div>
         </div>
         <div class="card-body table-responsive">
-            <table class="table table-hover" id="dataTable">
+            <table class="table table-hover dataTable" >
                 <thead>
                     <tr>
                         <th>ID</th>

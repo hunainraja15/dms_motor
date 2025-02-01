@@ -22,4 +22,9 @@ class Car extends Model
     {
         return $this->belongsTo(Transmission::class, 'transmission_id');
     }
+
+    public function production()
+    {
+        return $this->belongsTo(Production::class, 'production_id');
+    }
 }

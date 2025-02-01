@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('model_id')->constrained('car_models');
             $table->foreignId('trim_level_id')->constrained('trim_levels');
+            $table->foreignId('production_id')->constrained('productions');
             $table->string('fuel_type');
             $table->foreignId('transmission_id')->constrained('transmissions');
             $table->decimal('price', 20, 2); // Add column without 'change' if it's new

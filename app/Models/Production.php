@@ -8,4 +8,9 @@ class Production extends Model
 {
     protected $table = "productions";
     protected $guarded = [];
+
+    public function cars()
+    {
+        return $this->hasMany(Car::class, 'production_id');
+    }
 }

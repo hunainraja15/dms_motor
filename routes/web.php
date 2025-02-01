@@ -9,6 +9,7 @@ use App\Http\Controllers\AccessoryController;
 use App\Http\Controllers\CarController;
 use App\Http\Controllers\TransmissionController;
 use App\Http\Controllers\ProductionController;
+use App\Http\Controllers\DealerController;
 
 // Route to the dashboard
 Route::get('/', [ProfileController::class, 'verify'])->middleware(['auth', 'verified']);
@@ -44,7 +45,7 @@ Route::middleware('auth')->group(function () {
 
 // accessories Routs
     Route::resource('accessories', AccessoryController::class);
-
+    
 
     // Car Routs
     Route::resource('cars', CarController::class);
@@ -56,6 +57,11 @@ Route::middleware('auth')->group(function () {
     
     // Production Routes
     Route::resource('production_phases', ProductionController::class);
+    Route::get('/car_production', [ProductionController::class, 'car_production'])->name('car_production.index');
+    
+    
+    // Dealer Routes
+    Route::resource('dealer', DealerController::class);
 
 
     
