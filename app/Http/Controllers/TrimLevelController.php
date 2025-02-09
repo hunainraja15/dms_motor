@@ -10,19 +10,17 @@ class TrimLevelController extends Controller
 {
     public function index()
 {
-    $trim_levels = TrimLevel::with('model')->get();
-    $models = CarModel::all(); // Get all models for the dropdown
-    return view('trim_level.index', compact('trim_levels', 'models'));
+    $trim_levels = TrimLevel::all();
+    
+    return view('trim_level.index', compact('trim_levels'));
 }
 
 public function store(Request $request)
 {
     
     $request->validate([
-        'model_id' => 'required|exists:models,id',
         'name' => 'required|string|max:255',
         'base_price' => 'required|numeric',
-        'description' => 'nullable|string',
     ]);
 
     TrimLevel::create($request->all());
@@ -32,10 +30,8 @@ public function store(Request $request)
 public function update(Request $request, TrimLevel $trim_level)
 {
     $request->validate([
-        'model_id' => 'required|exists:models,id',
         'name' => 'required|string|max:255',
         'base_price' => 'required|numeric',
-        'description' => 'nullable|string',
     ]);
 
     $trim_level->update($request->all());

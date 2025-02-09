@@ -13,7 +13,6 @@ return new class extends Migration
     {
         Schema::create('cars', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('model_id')->constrained('car_models');
             $table->foreignId('trim_level_id')->constrained('trim_levels');
             $table->foreignId('production_id')->constrained('productions');
             $table->string('fuel_type');

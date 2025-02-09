@@ -101,7 +101,35 @@ class UserController extends Controller
             ->with('success', 'Utente aggiornato con successo!');
     }
     
-
+    public function status(Request $request) {
+        // Validate the request data
+        $request->validate([
+            'user_id' => 'required|exists:users,id',
+            'status' => 'required|in:Active,Inactive',
+        ]);
+    
+        $user = User::find($request->user_id);
+    
+        if ($user) {
+            $user->status = $request->status;
+            $user->save();
+    
+            // Add success message to session
+            return response()->json([
+                'status' => 'success',
+                'message' => 'User status updated successfully!'
+            ]);
+        }
+    
+        return response()->json([
+            'status' => 'error',
+            'message' => 'User not found.'
+        ], 404);
+    }
+    
+    
+    
+    
     /**
      * Remove the specified resource from storage.
      */

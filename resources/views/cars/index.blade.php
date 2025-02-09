@@ -15,7 +15,6 @@
             <thead>
                 <tr>
                     <th>#</th>
-                    <th>Modello</th>
                     <th>Livello di Finitura</th>
                     <th>Tipo di Carburante</th>
                     <th>Trasmissione</th>
@@ -30,7 +29,6 @@
                 @foreach ($cars as $index => $car)
                 <tr>
                     <td>{{ $index + 1 }}</td>
-                    <td>{{ $car->model->name }}</td>
                     <td>{{ $car->trimLevel->name }}</td>
                     <td>{{ $car->fuel_type }}</td>
                     <td>{{ $car->transmission->name }}</td>
@@ -69,17 +67,9 @@
                                             @endforeach
                                         </select>
                                     </div>
+                                    
                                     <div class="mb-3">
-                                        <label for="model_id" class="form-label">Modello</label>
-                                        <select class="form-select" name="model_id" required>
-                                            <option value="" disabled>Seleziona Modello</option>
-                                            @foreach ($models as $model)
-                                                <option value="{{ $model->id }}" {{ $car->model_id == $model->id ? 'selected' : '' }}>{{ $model->name }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="trim_level_id" class="form-label">Livello di Finitura</label>
+                                        <label for="" class="form-label">Livello di Finitura</label>
                                         <select class="form-select" name="trim_level_id" required>
                                             <option value="" disabled>Seleziona Livello di Finitura</option>
                                             @foreach ($trim_levels as $trim_level)
@@ -141,61 +131,78 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-regular fa-circle-xmark"></i></button>
                 </div>
                 <div class="modal-body">
-                    <div class="mb-3">
-                        <label for="production_id" class="form-label">productions</label>
-                        <select class="form-select" name="production_id" required>
-                            <option value="" disabled>Seleziona Modello</option>
-                            @foreach ($productions as $production)
-                                <option value="{{ $production->id }}">{{ $production->name }}</option>
-                            @endforeach
-                        </select>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                            <label for="production_id" class="form-label">productions</label>
+                            <select class="form-select" name="production_id" required>
+                                    <option value="" disabled>Seleziona Modello</option>
+                                    @foreach ($productions as $production)
+                                        <option value="{{ $production->id }}">{{ $production->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                        </div>
+                        <div class="col-md-6">
+                            
+                            <div class="mb-3">
+                                <label for="trim_level_id" class="form-label">Livello di Finitura</label>
+                                <select class="form-select" name="trim_level_id" required>
+                                    <option value="" disabled>Seleziona Livello di Finitura</option>
+                                    @foreach ($trim_levels as $trim_level)
+                                        <option value="{{ $trim_level->id }}">{{ $trim_level->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                        </div>
+
                     </div>
-                    <div class="mb-3">
-                        <label for="model_id" class="form-label">Modello</label>
-                        <select class="form-select" name="model_id" required>
-                            <option value="" disabled>Seleziona Modello</option>
-                            @foreach ($models as $model)
-                                <option value="{{ $model->id }}">{{ $model->name }}</option>
-                            @endforeach
-                        </select>
+                    
+                    <div class="row">
+
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="fuel_type" class="form-label">Tipo di Carburante</label>
+                                <select class="form-select" name="fuel_type" required>
+                                    <option value="" disabled>Seleziona Tipo di Carburante</option>
+                                    <option value="Benzina">Benzina</option>
+                                    <option value="Diesel">Diesel</option>
+                                    <option value="GPL">GPL</option>
+                                    <option value="Elettrico">Elettrico</option>
+                                    <option value="Ibrido">Ibrido</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="transmission_id" class="form-label">Trasmissione</label>
+                                <select class="form-select" name="transmission_id" required>
+                                    <option value="" disabled>Seleziona Trasmissione</option>
+                                    @foreach ($transmissions as $transmission)
+                                        <option value="{{ $transmission->id }}">{{ $transmission->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
                     </div>
-                    <div class="mb-3">
-                        <label for="trim_level_id" class="form-label">Livello di Finitura</label>
-                        <select class="form-select" name="trim_level_id" required>
-                            <option value="" disabled>Seleziona Livello di Finitura</option>
-                            @foreach ($trim_levels as $trim_level)
-                                <option value="{{ $trim_level->id }}">{{ $trim_level->name }}</option>
-                            @endforeach
-                        </select>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="price" class="form-label">Prezzo con IVA</label>
+                                <input type="number" class="form-control price" name="price" id="price" placeholder="Inserisci il prezzo con IVA" step="0.01" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="vat_price" class="form-label">Prezzo senza IVA</label>
+                                <input type="number" id="vat_price" class="form-control" name="vat_price" readonly>
+                            </div>
+                        </div>
                     </div>
-                    <div class="mb-3">
-                        <label for="fuel_type" class="form-label">Tipo di Carburante</label>
-                        <select class="form-select" name="fuel_type" required>
-                            <option value="" disabled>Seleziona Tipo di Carburante</option>
-                            <option value="Benzina">Benzina</option>
-                            <option value="Diesel">Diesel</option>
-                            <option value="GPL">GPL</option>
-                            <option value="Elettrico">Elettrico</option>
-                            <option value="Ibrido">Ibrido</option>
-                        </select>
-                    </div>
-                    <div class="mb-3">
-                        <label for="transmission_id" class="form-label">Trasmissione</label>
-                        <select class="form-select" name="transmission_id" required>
-                            <option value="" disabled>Seleziona Trasmissione</option>
-                            @foreach ($transmissions as $transmission)
-                                <option value="{{ $transmission->id }}">{{ $transmission->name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div class="mb-3">
-                        <label for="price" class="form-label">Prezzo con IVA</label>
-                        <input type="number" class="form-control price" name="price" id="price" placeholder="Inserisci il prezzo con IVA" step="0.01" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="vat_price" class="form-label">Prezzo senza IVA</label>
-                        <input type="number" id="vat_price" class="form-control" name="vat_price" readonly>
-                    </div>
+                    
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annulla</button>

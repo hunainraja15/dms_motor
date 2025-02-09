@@ -1,9 +1,9 @@
 @extends('layouts.app')
 @section('content')
-    <div class="card">
-        <div class="card-header">
 
-        </div>
+  
+    <div class="card">
+        
         <div class="card-body">
             <!-- Role Filter Dropdown -->
             <div class="d-flex justify-content-between mb-3">
@@ -39,6 +39,7 @@
                             <th>E-mail</th>
                             <th>Numero di Telefono</th>
                             <th>Ruoli</th>
+                            <th>Status</th>
                             <th>Azioni</th>
                         </tr>
                     </thead>
@@ -61,6 +62,17 @@
                                     @else
                                         Unknown Role
                                     @endif
+                                </td>
+                                <td>
+                                    <div class="form-check form-switch custom-switch">
+                                        <form class="status-form" method="POST" action="{{ route('user.status') }}">
+                                            @csrf
+                                            <input type="hidden" name="user_id" value="{{ $user->id }}">
+                                            <input type="hidden" name="status" value="{{ $user->status == 'Active' ? 'Inactive' : 'Active' }}">
+                                            <input class="form-check-input switch-btn" type="checkbox" role="switch" id="switch-{{ $user->id }}" {{ $user->status == 'Active' ? 'checked' : '' }}>
+                                            <label class="form-check-label" for="switch-{{ $user->id }}">Enable Feature</label>
+                                        </form>
+                                    </div>
                                 </td>
                                 <td>
                                     <a class="btn btn-primary btn-sm" data-bs-toggle="modal"
@@ -244,6 +256,54 @@
     document.getElementById('roleFilter').addEventListener('change', function () {
         document.getElementById('filterForm').submit();
     });
+
+    
+</script>
+<script>
+$(document).ready(function() {
+    $(".switch-btn").on("change", function() {
+        let form = $(this).closest(".status-form"); 
+        let statusInput = form.find("input[name='status']");
+        
+        // Toggle the status value dynamically before submitting
+        statusInput.val(this.checked ? "Active" : "Inactive");
+
+        // Send AJAX request to the POST route
+        $.ajax({
+            url: form.attr("action"),
+            method: "POST",
+            data: form.serialize(),
+            success: function(response) {
+                if (response.status === 'success') {
+                    // Show SweetAlert on success
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Successo',
+                        text: response.message,
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+                } else {
+                    // Show SweetAlert on error
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: response.message,
+                        showConfirmButton: true
+                    });
+                }
+            },
+            error: function() {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Oops...',
+                    text: 'Something went wrong!',
+                    showConfirmButton: true
+                });
+            }
+        });
+    });
+});
 </script>
 
 @endsection

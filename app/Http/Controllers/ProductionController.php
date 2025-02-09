@@ -54,5 +54,6 @@ class ProductionController extends Controller
         return view('production.car_production' , compact('phases'));
     }
 
+    
 
 }

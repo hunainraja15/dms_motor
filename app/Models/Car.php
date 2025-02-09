@@ -27,4 +27,9 @@ class Car extends Model
     {
         return $this->belongsTo(Production::class, 'production_id');
     }
+
+    public function purchases()
+    {
+        return $this->hasMany(Purchase::class, 'interior_color', 'id');
+    }
 }

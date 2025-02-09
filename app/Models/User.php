@@ -46,4 +46,9 @@ class User extends Authenticatable
         ];
     }
     protected $guarded = [];
+
+    public function purchases()
+    {
+        return $this->hasMany(Purchase::class, 'dealers', 'id');
+    }
 }

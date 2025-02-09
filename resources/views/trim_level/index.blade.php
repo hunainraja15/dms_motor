@@ -18,10 +18,9 @@
             <thead>
                 <tr>
                     <th>#</th>
-                    <th>Modello</th>
                     <th>Nome</th>
                     <th>Prezzo base</th>
-                    <th>Descrizione</th>
+                    <th>Prezzo senza IVA</th>
                     @if (Auth::user()->role != 'Seller' && Auth::user()->role != 'Dealer')
                     <th>Azioni</th>
                     @endif
@@ -31,10 +30,9 @@
                 @foreach ($trim_levels as $index => $trim_level)
                     <tr>
                         <td>{{ $index + 1 }}</td>
-                        <td>{{ $trim_level->model->name ?? 'N/A' }}</td>
                         <td>{{ $trim_level->name }}</td>
+                        <td>{{ $trim_level->base_price }}</td>
                         <td>${{ number_format($trim_level->base_price, 2) }}</td>
-                        <td>{{ $trim_level->description }}</td>
                         @if (Auth::user()->role != 'Seller' && Auth::user()->role != 'Dealer')
                         <td>
                             {{-- Edit Button --}}
@@ -66,28 +64,20 @@
                                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-regular fa-circle-xmark"></i></button>
                                     </div>
                                     <div class="modal-body">
-                                        <div class="mb-3">
-                                            <label for="model_id" class="form-label">Modello</label>
-                                            <select name="model_id" class="form-select" required>
-                                                @foreach ($models as $model)
-                                                    <option value="{{ $model->id }}" {{ $model->id == $trim_level->model_id ? 'selected' : '' }}>
-                                                        {{ $model->name }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                        </div>
+                                        
                                         <div class="mb-3">
                                             <label for="name" class="form-label">Nomes</label>
                                             <input type="text" class="form-control" name="name" value="{{ $trim_level->name }}" required>
                                         </div>
                                         <div class="mb-3">
                                             <label for="base_price" class="form-label">Prezzo base</label>
-                                            <input type="number" class="form-control" name="base_price" value="{{ $trim_level->base_price }}" required>
+                                            <input type="number" class="form-control base_price" name="base_price" value="{{ $trim_level->base_price }}" required>
                                         </div>
                                         <div class="mb-3">
-                                            <label for="description" class="form-label">Descrizione</label>
-                                            <textarea class="form-control" name="description">{{ $trim_level->description }}</textarea>
+                                            <label for="vat_price" class="form-label">Prezzo senza IVA</label>
+                                            <input type="number" id="vat_price" class="form-control" name="vat_price" readonly>
                                         </div>
+                                        
                                     </div>
                                     <div class="modal-footer">
                                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Vicino</button>
@@ -111,18 +101,10 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="createTrimLevelModalLabel">Aggiungi livello di allestimento</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-regular fa-circle-xmark"></i></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-regular fa-circle-xmark"></i> </button>
                 </div>
                 <div class="modal-body">
-                    <div class="mb-3">
-                        <label for="model_id" class="form-label">Modello</label>
-                        <select name="model_id" class="form-select" required>
-                            <option value="" disabled selected>Seleziona un modello</option>
-                            @foreach ($models as $model)
-                                <option value="{{ $model->id }}">{{ $model->name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
+                    
                     <div class="mb-3">
                         <label for="name" class="form-label">Nome</label>
                         <input type="text" class="form-control" name="name" required>
@@ -131,17 +113,16 @@
                         <label for="base_price" class="form-label">Prezzo base (Dealer Price with VAT)</label>
                         <input 
                             type="number" 
-                            class="form-control" 
+                            class="form-control base_price" 
                             id="base_price" 
                             min="0" 
                             name="base_price" 
                             placeholder="Enter price with VAT" 
                             required>
                     </div>
-                    
                     <div class="mb-3">
-                        <label for="description" class="form-label">Descrizione</label>
-                        <textarea class="form-control" name="description"></textarea>
+                        <label for="vat_price" class="form-label">Prezzo senza IVA</label>
+                        <input type="number" id="vat_price" class="form-control" name="vat_price" readonly>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -154,4 +135,14 @@
 </div>
 
 
+@endsection
+
+@section('js')
+<script>
+    $(document).on('input', '.base_price', function () {
+        const price = parseFloat($(this).val()) || 0;
+        const vat = price / 1.22; // Adjust the denominator for the VAT rate (e.g., 1.22 for 22% VAT).
+        $(this).closest('.modal-body').find('#vat_price').val(vat.toFixed(2));
+    });
+    </script> 
 @endsection

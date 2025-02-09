@@ -34,7 +34,7 @@ class CarController extends Controller
     {
                                                                                                                                                                                                            
         $validated = $request->validate([
-            'model_id' => 'required|exists:models,id',
+            
             'trim_level_id' => 'required|exists:trim_levels,id',
             'production_id' => 'required|exists:productions,id',
             'fuel_type' => 'required|string',
@@ -44,7 +44,7 @@ class CarController extends Controller
         ]);
         
         Car::create([
-            'model_id' => $validated['model_id'],
+            
             'trim_level_id' => $validated['trim_level_id'],
             'production_id' => $validated['production_id'],
             'fuel_type' => $validated['fuel_type'],

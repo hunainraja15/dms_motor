@@ -23,13 +23,34 @@ class AuthenticatedSessionController extends Controller
      * Handle an incoming authentication request.
      */
     public function store(LoginRequest $request): RedirectResponse
-    {
-        $request->authenticate();
+{
+    // Get user credentials
+    $credentials = $request->only('email', 'password');
 
+    // Attempt to authenticate the user
+    if (Auth::attempt($credentials)) {
+        $user = Auth::user(); // Get the authenticated user
+
+        // Check if user status is 'Active'
+        if ($user->status !== 'Active') {
+            Auth::logout(); // Log out the user immediately
+
+            return redirect()->route('login')->withErrors([
+                "email" => "Il tuo account è inattivo. Si prega di contattare l'amministratore."
+            ]);
+        }
+
+        // Regenerate session
         $request->session()->regenerate();
 
         return redirect()->intended(route('dashboard', absolute: false));
     }
+
+    // Authentication failed
+    return back()->withErrors([
+        'email' => 'Credenziali non valide. Per favore riprova.'
+    ]);
+}
 
     /**
      * Destroy an authenticated session.

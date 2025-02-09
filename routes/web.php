@@ -10,6 +10,7 @@ use App\Http\Controllers\CarController;
 use App\Http\Controllers\TransmissionController;
 use App\Http\Controllers\ProductionController;
 use App\Http\Controllers\DealerController;
+use App\Http\Controllers\PurchaseController;
 
 // Route to the dashboard
 Route::get('/', [ProfileController::class, 'verify'])->middleware(['auth', 'verified']);
@@ -31,6 +32,9 @@ Route::middleware('auth')->group(function () {
     // User Routs
     Route::resource('user', UserController::class);
     Route::get('/filter', [UserController::class, 'filter'])->name('user.filter');
+    Route::post('/user/status', [UserController::class, 'status'])->name('user.status');
+
+
     
     
     // Model Routes
@@ -62,6 +66,11 @@ Route::middleware('auth')->group(function () {
     
     // Dealer Routes
     Route::resource('dealer', DealerController::class);
+    
+    
+    // Purchase Routes
+    Route::resource('purchase', PurchaseController::class);
+    Route::get('/purchase/invoice/{id}', [PurchaseController::class, 'invoice'])->name('purchase.invoice');
 
 
     

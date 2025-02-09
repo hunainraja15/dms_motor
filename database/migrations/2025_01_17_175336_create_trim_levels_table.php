@@ -13,10 +13,9 @@ return new class extends Migration
     {
         Schema::create('trim_levels', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('model_id')->constrained()->onDelete('cascade'); // Foreign key to models table
             $table->string('name');
             $table->text('base_price');
-            $table->text('description')->nullable();
+            $table->decimal('vat_price', 20, 2);
             $table->timestamps();
         });
         
