@@ -21,6 +21,7 @@ public function store(Request $request)
     $request->validate([
         'name' => 'required|string|max:255',
         'base_price' => 'required|numeric',
+        'allestimento' => 'required',
     ]);
 
     TrimLevel::create($request->all());
@@ -32,6 +33,7 @@ public function update(Request $request, TrimLevel $trim_level)
     $request->validate([
         'name' => 'required|string|max:255',
         'base_price' => 'required|numeric',
+        'allestimento' => 'required',
     ]);
 
     $trim_level->update($request->all());

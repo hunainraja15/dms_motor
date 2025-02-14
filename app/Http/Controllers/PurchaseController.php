@@ -36,7 +36,7 @@ class PurchaseController extends Controller
         'purchase_invoice_date' => 'required|date',
         'paid' => 'required|string',
         'status' => 'required|string',
-        'dealers' => 'required|exists:users,id',
+        'dealers' => 'nullable|exists:users,id',
         'deference' => 'required|string',
         'trimLevels' => 'required|exists:trim_levels,id',
         'car_id' => 'required|exists:cars,id', // Validate cars field
@@ -56,7 +56,7 @@ class PurchaseController extends Controller
         'purchase_invoice_date' => date('Y-m-d', strtotime($validatedData['purchase_invoice_date'])),
         'paid' => $validatedData['paid'],
         'status' => $validatedData['status'],
-        'dealers' => $validatedData['dealers'],
+        'dealers' => $validatedData['dealers'] ?? null,
         'deference' => $validatedData['deference'],
         'trim_level_id' => $validatedData['trimLevels'],
         'car_id' => $validatedData['car_id'], // Store cars value
@@ -77,7 +77,7 @@ public function update(Request $request, $id)
         'purchase_invoice_date' => 'required|date',
         'paid' => 'required|string',
         'status' => 'required|string',
-        'dealers' => 'required|exists:users,id',
+        'dealers' => 'nullable|exists:users,id',
         'deference' => 'required|string',
         'trimLevels' => 'required|exists:trim_levels,id',
         'car_id' => 'required|exists:cars,id', // Validate cars field
@@ -95,7 +95,7 @@ public function update(Request $request, $id)
         'purchase_invoice_date' => date('Y-m-d', strtotime($validatedData['purchase_invoice_date'])),
         'paid' => $validatedData['paid'],
         'status' => $validatedData['status'],
-        'dealers' => $validatedData['dealers'],
+        'dealers' => $validatedData['dealers'] ?? null,
         'deference' => $validatedData['deference'],
         'trim_level_id' => $validatedData['trimLevels'],
         'car_id' => $validatedData['car_id'], // Store cars value

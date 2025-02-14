@@ -35,12 +35,12 @@
                         </g>
                     </svg>
                 </div>
-                <span class="nav-link-text ms-1">pannello di controllo</span>
+                <span class="nav-link-text ms-1">Impostazioni</span>
                 <i class="fas fa-chevron-down ms-2"></i> <!-- Dropdown icon -->
             </a>
 
             <!-- Submenu -->
-            <ul class="collapse list-unstyled" id="dashboardSubmenu">
+            <ul class="collapse list-unstyled {{ Route::is('user.index' , 'trim_level.index' , 'accessories.index' , 'transmissions.index' , 'cars.index') ? 'show' : '' }}" id="dashboardSubmenu">
                 @if (Auth::user()->role != 'Seller' && Auth::user()->role != 'Dealer')
                     <li class="nav-item">
                         <a class="nav-link {{ Route::is('user.index') ? 'active' : '' }}"
@@ -82,7 +82,7 @@
                                     d="M264.5 5.2c14.9-6.9 32.1-6.9 47 0l218.6 101c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 149.8C37.4 145.8 32 137.3 32 128s5.4-17.9 13.9-21.8L264.5 5.2zM476.9 209.6l53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 277.8C37.4 273.8 32 265.3 32 256s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0l152-70.2zm-152 198.2l152-70.2 53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 405.8C37.4 401.8 32 393.3 32 384s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0z" />
                             </svg>
                         </div>
-                        <span class="nav-link-text ms-1">Livelli di assetto</span>
+                        <span class="nav-link-text ms-1">Modelli Auto</span>
                     </a>
                 </li>
                 <li class="nav-item">
@@ -140,7 +140,7 @@
             </a>
 
             <!-- Submenu -->
-            <ul class="collapse list-unstyled" id="stockSubmenu">
+            <ul class="collapse list-unstyled {{ Route::is('production_phases.index' , 'dealer.index') ? 'show' : '' }}" id="stockSubmenu">
               <li class="nav-item">
                 <a class="nav-link {{ Route::is('production_phases.index') ? 'active' : '' }}" href="{{route('production_phases.index')}}">
                   <div class="icon p-2 icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">

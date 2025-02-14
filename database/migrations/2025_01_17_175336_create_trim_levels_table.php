@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->text('base_price');
+            $table->text('allestimento');
             $table->decimal('vat_price', 20, 2);
             $table->timestamps();
         });

@@ -22,7 +22,6 @@ class AccessoryController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'price' => 'required|numeric|min:0',
-            'description' => 'nullable|string',
             'trim_levels' => 'required|array',
             'vat_price' => 'required|numeric|min:0|max:99999999.99',
         ]);
@@ -31,7 +30,6 @@ class AccessoryController extends Controller
         $accessory = Accessory::create([
             'name' => $request->name,
             'price' => $request->price,
-            'description' => $request->description,
             'vat_price' => $request->vat_price,
         ]);
 
@@ -48,8 +46,8 @@ class AccessoryController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'price' => 'required|numeric',
-            'description' => 'nullable|string',
-            'trim_levels' => 'required|array', // Ensure trim levels are provided
+            'trim_levels' => 'required|array',
+            'vat_price' => 'required|numeric|min:0|max:99999999.99',
         ]);
 
         // Find the accessory by ID
@@ -59,7 +57,7 @@ class AccessoryController extends Controller
         $accessory->update([
             'name' => $request->name,
             'price' => $request->price,
-            'description' => $request->description,
+            'vat_price' => $request->vat_price,
         ]);
 
         // Sync the trim levels (to update the pivot table)

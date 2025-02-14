@@ -19,6 +19,7 @@
                 <tr>
                     <th>#</th>
                     <th>Nome</th>
+                    <th>Allestimento (Trim)</th>
                     <th>Prezzo base</th>
                     <th>Prezzo senza IVA</th>
                     @if (Auth::user()->role != 'Seller' && Auth::user()->role != 'Dealer')
@@ -31,6 +32,7 @@
                     <tr>
                         <td>{{ $index + 1 }}</td>
                         <td>{{ $trim_level->name }}</td>
+                        <td>{{ $trim_level->allestimento }}</td>
                         <td>{{ $trim_level->base_price }}</td>
                         <td>${{ number_format($trim_level->base_price, 2) }}</td>
                         @if (Auth::user()->role != 'Seller' && Auth::user()->role != 'Dealer')
@@ -67,15 +69,20 @@
                                         
                                         <div class="mb-3">
                                             <label for="name" class="form-label">Nomes</label>
-                                            <input type="text" class="form-control" name="name" value="{{ $trim_level->name }}" required>
+                                            <input type="text" class="form-control" name="name" value="{{ $trim_level->name }}" >
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="allestimento" class="form-label">Allestimento (Trim)</label>
+                                            <input type="text" class="form-control" name="allestimento" value="{{ $trim_level->allestimento }}" >
                                         </div>
                                         <div class="mb-3">
                                             <label for="base_price" class="form-label">Prezzo base</label>
-                                            <input type="number" class="form-control base_price" name="base_price" value="{{ $trim_level->base_price }}" required>
+                                            <input type="number" class="form-control base_price" name="base_price" value="{{ $trim_level->base_price }}" >
                                         </div>
                                         <div class="mb-3">
+                                            
                                             <label for="vat_price" class="form-label">Prezzo senza IVA</label>
-                                            <input type="number" id="vat_price" class="form-control" name="vat_price" readonly>
+                                            <input type="number" id="vat_price" class="form-control" value="{{ $trim_level->vat_price }}" name="vat_price" readonly>
                                         </div>
                                         
                                     </div>
@@ -107,7 +114,11 @@
                     
                     <div class="mb-3">
                         <label for="name" class="form-label">Nome</label>
-                        <input type="text" class="form-control" name="name" required>
+                        <input type="text" class="form-control" name="name" >
+                    </div>
+                    <div class="mb-3">
+                        <label for="allestimento" class="form-label">Allestimento (Trim)</label>
+                        <input type="text" class="form-control" name="allestimento" >
                     </div>
                     <div class="mb-3">
                         <label for="base_price" class="form-label">Prezzo base (Dealer Price with VAT)</label>
@@ -118,7 +129,7 @@
                             min="0" 
                             name="base_price" 
                             placeholder="Enter price with VAT" 
-                            required>
+                            >
                     </div>
                     <div class="mb-3">
                         <label for="vat_price" class="form-label">Prezzo senza IVA</label>

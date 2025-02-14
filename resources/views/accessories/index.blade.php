@@ -18,7 +18,6 @@
                     <th>Nome</th>
                     <th>Prezzo</th>
                     <th>Prezzo vat</th>
-                    <th>Descrizione</th>
                     @if (Auth::user()->role != 'Seller' && Auth::user()->role != 'Dealer')
                     <th>Azioni</th>
                     @endif
@@ -31,7 +30,6 @@
                         <td>{{ $accessory->name }}</td>
                         <td>{{ number_format($accessory->price, 2) }}€</td>
                         <td>{{ number_format($accessory->vat_price, 2) }}€</td>
-                        <td>{{ $accessory->description }}</td>
                         @if (Auth::user()->role != 'Seller' && Auth::user()->role != 'Dealer')
                         <td>
                             {{-- Edit Button --}}
@@ -64,7 +62,7 @@
                                     </div>
                                     <div class="modal-body">
                                         <div class="mb-3">
-                                            <label for="trim_levels" class="form-label">Trim Levels</label>
+                                            <label for="trim_levels" class="form-label">Allestimento (Trim)</label>
                                             <select name="trim_levels[]" id="trim_levels" class="form-control" multiple >
                                                 @foreach($trim_levels as $trimLevel)
                                                     <option value="{{ $trimLevel->id }}" 
@@ -86,10 +84,7 @@
                                             <label for="vat_price" class="form-label">Prezzo senza IVA</label>
                                             <input type="number" id="vat_price" class="form-control" value="{{$accessory->vat_price}}" name="vat_price" readonly>
                                         </div>
-                                        <div class="mb-3">
-                                            <label for="description" class="form-label">Descrizione</label>
-                                            <textarea class="form-control" name="description">{{ $accessory->description }}</textarea>
-                                        </div>
+                                        
                                     </div>
                                     <div class="modal-footer">
                                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annulla</button>
@@ -117,7 +112,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label for="trim_levels" class="form-label">Trim Levels</label>
+                        <label for="trim_levels" class="form-label">Allestimento (Trim)</label>
                         <select name="trim_levels[]" id="trim_levels" class="form-control js-select2-multi" multiple >
                             @foreach($trim_levels as $trimLevel)
                                 <option value="{{ $trimLevel->id }}">{{ $trimLevel->name }}</option>
@@ -136,10 +131,7 @@
                         <label for="vat_price" class="form-label">Prezzo senza IVA</label>
                         <input type="number" id="vat_price" class="form-control" name="vat_price" readonly>
                     </div>
-                    <div class="mb-3">
-                        <label for="description" class="form-label">Descrizione</label>
-                        <textarea class="form-control" name="description"></textarea>
-                    </div>
+                    
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annulla</button>

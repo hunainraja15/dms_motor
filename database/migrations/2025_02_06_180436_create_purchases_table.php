@@ -20,7 +20,7 @@ return new class extends Migration
             $table->date('purchase_invoice_date');
             $table->string('paid');
             $table->string('status');
-            $table->unsignedBigInteger('dealers'); // Foreign key
+            $table->unsignedBigInteger('dealers')->nullable(); // Foreign key column
             $table->string('deference');
             $table->unsignedBigInteger('trim_level_id'); 
             $table->unsignedBigInteger('car_id'); 
