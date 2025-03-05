@@ -28,4 +28,10 @@ class Purchase extends Model
     {
         return $this->belongsTo(Production::class, 'interior_color');
     }
+
+    public function interiorColor()
+{
+    return $this->belongsTo(Production::class, 'interior_color');
+}
+
 }

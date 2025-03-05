@@ -34,7 +34,7 @@
                         <td>{{ $trim_level->name }}</td>
                         <td>{{ $trim_level->allestimento }}</td>
                         <td>{{ $trim_level->base_price }}</td>
-                        <td>${{ number_format($trim_level->base_price, 2) }}</td>
+                        <td>€{{ number_format($trim_level->base_price, 2) }}</td>
                         @if (Auth::user()->role != 'Seller' && Auth::user()->role != 'Dealer')
                         <td>
                             {{-- Edit Button --}}

@@ -6,6 +6,7 @@
             <h3>Tutti i livelli di allestimento</h3>
             <div>
                 @if (Auth::user()->role != 'Seller' && Auth::user()->role != 'Dealer')
+                <a href="{{route('download.purchase.csv')}}" class="btn btn-success mb-3" >Esporta CSV</a>
                     <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#createpurchaseModal">
                         Nuovo
                     </button>

@@ -26,7 +26,7 @@
                                     <td>{{ $car->model->name ?? 'N/A' }}</td>
                                     <td>{{ $car->trimLevel->name ?? 'N/A' }}</td>
                                     <td>{{ $car->fuel_type }}</td>
-                                    <td>${{ number_format($car->price, 2) }}</td>
+                                    <td>€{{ number_format($car->price, 2) }}</td>
                                 </tr>
                             @endforeach
                         </tbody>

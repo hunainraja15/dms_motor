@@ -100,7 +100,7 @@
                                 <td>{{ $purchase->production->name ?? 'N/A' }}</td>
                                 <td>{{ $purchase->car->fuel_type ?? 'N/A' }}</td>
                                 <td>{{ $purchase->car->transmission->name ?? 'N/A' }}</td>
-                                <td>${{ number_format($purchase->car->price ?? 0, 2) }}</td>
+                                <td>€{{ number_format($purchase->car->price ?? 0, 2) }}</td>
                             </tr>
                         </tbody>
                     </table>

@@ -11,6 +11,7 @@ use App\Http\Controllers\TransmissionController;
 use App\Http\Controllers\ProductionController;
 use App\Http\Controllers\DealerController;
 use App\Http\Controllers\PurchaseController;
+use App\Http\Controllers\DownloadController;
 
 // Route to the dashboard
 Route::get('/', [ProfileController::class, 'verify'])->middleware(['auth', 'verified']);
@@ -71,8 +72,11 @@ Route::middleware('auth')->group(function () {
     // Purchase Routes
     Route::resource('purchase', PurchaseController::class);
     Route::get('/purchase/invoice/{id}', [PurchaseController::class, 'invoice'])->name('purchase.invoice');
+    
+    
 
-
+    Route::get('/download/csv', [DownloadController::class, 'csv'])->name('download.csv');
+    Route::get('/download/purchase/csv', [DownloadController::class, 'purchaseCsv'])->name('download.purchase.csv');
     
 
     

@@ -38,6 +38,7 @@ class CarController extends Controller
             'trim_level_id' => 'required|exists:trim_levels,id',
             'production_id' => 'required|exists:productions,id',
             'fuel_type' => 'required|string',
+            'status' => 'required|string',
             'transmission_id' => 'required|exists:transmissions,id',
             'price' => 'required|numeric|min:0|max:99999999.99',
             'vat_price' => 'required|numeric|min:0|max:99999999.99',
@@ -48,6 +49,7 @@ class CarController extends Controller
             'trim_level_id' => $validated['trim_level_id'],
             'production_id' => $validated['production_id'],
             'fuel_type' => $validated['fuel_type'],
+            'status' => $validated['status'],
             'transmission_id' => $validated['transmission_id'],
             'price' => $validated['price'],
             'vat_price' => $validated['vat_price'],
@@ -68,26 +70,28 @@ class CarController extends Controller
 
     public function update(Request $request, $id)
     {
-
         $validated = $request->validate([
-            'model_id' => 'required|exists:models,id',
+            
             'trim_level_id' => 'required|exists:trim_levels,id',
+            'production_id' => 'required|exists:productions,id',
             'fuel_type' => 'required|string',
+            'status' => 'required|string',
             'transmission_id' => 'required|exists:transmissions,id',
             'price' => 'required|numeric|min:0|max:99999999.99',
             'vat_price' => 'required|numeric|min:0|max:99999999.99',
         ]);
-
-    // dd( $validated);
-        $car = Car::findOrFail($id);
-        $car->update([
-            'model_id' => $validated['model_id'],
+        
+        Car::where('id' , $id)->update([
+            
             'trim_level_id' => $validated['trim_level_id'],
+            'production_id' => $validated['production_id'],
             'fuel_type' => $validated['fuel_type'],
+            'status' => $validated['status'],
             'transmission_id' => $validated['transmission_id'],
             'price' => $validated['price'],
             'vat_price' => $validated['vat_price'],
         ]);
+
 
         return redirect()->route('cars.index')->with('success', "Configurazione dell'auto aggiornata con successo.");
     }
